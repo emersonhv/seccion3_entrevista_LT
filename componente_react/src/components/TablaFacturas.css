@@ -1,0 +1,548 @@
+/* Reset y variables CSS */
+:root {
+  --color-primario: #4f46e5;
+  --color-primario-hover: #4338ca;
+  --color-secundario: #06b6d4;
+  --color-exito: #10b981;
+  --color-advertencia: #f59e0b;
+  --color-peligro: #ef4444;
+  --color-fondo: #f8fafc;
+  --color-fondo-secundario: #ffffff;
+  --color-borde: #e2e8f0;
+  --color-texto: #1e293b;
+  --color-texto-secundario: #64748b;
+  --sombra-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --sombra-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --sombra-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --radio-borde: 12px;
+  --transicion: all 0.3s ease;
+}
+
+/* Contenedor principal */
+.contenedor-facturas {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: var(--color-fondo);
+  min-height: 100vh;
+}
+
+/* Encabezado */
+.encabezado {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.encabezado h1 {
+  font-size: 2.5rem;
+  color: var(--color-texto);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitulo {
+  color: var(--color-texto-secundario);
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Sección de filtro */
+.seccion-filtro {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input-filtro {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-texto);
+  transition: var(--transicion);
+  box-shadow: var(--sombra-sm);
+}
+
+.input-filtro:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.input-filtro::placeholder {
+  color: var(--color-texto-secundario);
+}
+
+.info-resultados {
+  color: var(--color-texto-secundario);
+  font-size: 0.9rem;
+  text-align: right;
+  font-weight: 500;
+}
+
+/* Contenedor de tabla con scroll */
+.contenedor-tabla {
+  background-color: var(--color-fondo-secundario);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-lg);
+  overflow-x: auto;
+  overflow-y: visible;
+  margin-bottom: 1.5rem;
+}
+
+/* Tabla */
+.tabla-facturas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  min-width: 900px;
+}
+
+.tabla-facturas thead {
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-primario-hover) 100%);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tabla-facturas th {
+  padding: 1.2rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.tabla-facturas th.ordenable {
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transicion);
+  position: relative;
+}
+
+.tabla-facturas th.ordenable:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.icono-orden {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  transition: var(--transicion);
+}
+
+.icono-orden.activo {
+  opacity: 1;
+  color: var(--color-secundario);
+  font-weight: bold;
+}
+
+.tabla-facturas tbody tr {
+  border-bottom: 1px solid var(--color-borde);
+  transition: var(--transicion);
+}
+
+.tabla-facturas tbody tr:hover {
+  background-color: #f1f5f9;
+  transform: scale(1.01);
+  box-shadow: var(--sombra-md);
+}
+
+.tabla-facturas td {
+  padding: 1rem;
+  color: var(--color-texto);
+  vertical-align: middle;
+}
+
+.columna-numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: 'Courier New', monospace;
+}
+
+.columna-numero-factura {
+  font-weight: 600;
+  color: var(--color-primario);
+  font-family: 'Courier New', monospace;
+}
+
+.columna-cliente {
+  font-weight: 500;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.columna-total {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-primario);
+}
+
+.columna-metodo-pago {
+  font-size: 0.9rem;
+  color: var(--color-texto-secundario);
+}
+
+/* Badges de estado */
+.badge-estado {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  text-transform: capitalize;
+  white-space: nowrap;
+  transition: var(--transicion);
+}
+
+.estado-pagada {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.estado-pendiente {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.estado-vencida {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+/* Sin resultados */
+.sin-resultados {
+  text-align: center;
+  padding: 3rem !important;
+  color: var(--color-texto-secundario);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+/* Pie de tabla */
+.pie-tabla {
+  background-color: var(--color-fondo-secundario);
+  border-radius: var(--radio-borde);
+  padding: 1.5rem;
+  box-shadow: var(--sombra-md);
+}
+
+.resumen {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.resumen-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  min-width: 150px;
+  transition: var(--transicion);
+}
+
+.resumen-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-md);
+}
+
+.resumen-label {
+  font-size: 0.9rem;
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+}
+
+.resumen-valor {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+/* Estados de carga y error */
+.cargando,
+.error {
+  text-align: center;
+  padding: 4rem 2rem;
+  background-color: var(--color-fondo-secundario);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-lg);
+}
+
+.cargando p,
+.error p {
+  margin-top: 1rem;
+  color: var(--color-texto-secundario);
+  font-size: 1.1rem;
+}
+
+.spinner {
+  border: 4px solid var(--color-borde);
+  border-top: 4px solid var(--color-primario);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: girar 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes girar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.boton-reintentar {
+  margin-top: 1rem;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-primario-hover) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radio-borde);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transicion);
+  box-shadow: var(--sombra-md);
+}
+
+.boton-reintentar:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-lg);
+}
+
+.boton-reintentar:active {
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Tablets (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+  .contenedor-facturas {
+    padding: 1.5rem;
+  }
+
+  .encabezado h1 {
+    font-size: 2rem;
+  }
+
+  .tabla-facturas {
+    font-size: 0.9rem;
+    min-width: 800px;
+  }
+
+  .tabla-facturas th,
+  .tabla-facturas td {
+    padding: 0.8rem;
+  }
+
+  .columna-cliente {
+    max-width: 150px;
+  }
+}
+
+/* Móviles grandes (481px - 767px) */
+@media screen and (max-width: 767px) {
+  .contenedor-facturas {
+    padding: 1rem;
+  }
+
+  .encabezado h1 {
+    font-size: 1.8rem;
+  }
+
+  .subtitulo {
+    font-size: 0.9rem;
+  }
+
+  .input-filtro {
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .info-resultados {
+    text-align: center;
+    font-size: 0.85rem;
+  }
+
+  /* Tabla apilada para móvil */
+  .contenedor-tabla {
+    border-radius: 8px;
+  }
+
+  .tabla-facturas {
+    min-width: 100%;
+    font-size: 0.85rem;
+  }
+
+  .tabla-facturas thead {
+    display: none;
+  }
+
+  .tabla-facturas tbody tr {
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 0.5rem;
+    box-shadow: var(--sombra-sm);
+  }
+
+  .tabla-facturas tbody tr:hover {
+    transform: none;
+  }
+
+  .tabla-facturas td {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem;
+    border-bottom: 1px solid var(--color-borde);
+    text-align: right;
+  }
+
+  .tabla-facturas td:last-child {
+    border-bottom: none;
+  }
+
+  .tabla-facturas td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--color-texto);
+    text-align: left;
+    flex: 1;
+  }
+
+  .columna-numero-factura::before {
+    content: 'Nº Factura: ';
+  }
+
+  .columna-cliente::before {
+    content: 'Cliente: ';
+  }
+
+  .columna-cliente {
+    max-width: none;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .columna-metodo-pago {
+    font-size: 0.85rem;
+  }
+
+  .resumen {
+    gap: 1rem;
+  }
+
+  .resumen-item {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .resumen-valor {
+    font-size: 1.5rem;
+  }
+
+  .pie-tabla {
+    padding: 1rem;
+  }
+}
+
+/* Móviles pequeños (max 480px) */
+@media screen and (max-width: 480px) {
+  .contenedor-facturas {
+    padding: 0.8rem;
+  }
+
+  .encabezado h1 {
+    font-size: 1.5rem;
+  }
+
+  .subtitulo {
+    font-size: 0.85rem;
+  }
+
+  .input-filtro {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .tabla-facturas {
+    font-size: 0.8rem;
+  }
+
+  .tabla-facturas td {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .badge-estado {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .columna-total {
+    font-size: 0.95rem;
+  }
+
+  .resumen {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .resumen-item {
+    width: 100%;
+    padding: 0.8rem;
+  }
+
+  .resumen-label {
+    font-size: 0.85rem;
+  }
+
+  .resumen-valor {
+    font-size: 1.3rem;
+  }
+}
+
+/* Impresión */
+@media print {
+  .contenedor-facturas {
+    padding: 0;
+  }
+
+  .seccion-filtro,
+  .pie-tabla {
+    display: none;
+  }
+
+  .tabla-facturas {
+    box-shadow: none;
+  }
+
+  .tabla-facturas tbody tr:hover {
+    background-color: transparent;
+    transform: none;
+  }
+}
+

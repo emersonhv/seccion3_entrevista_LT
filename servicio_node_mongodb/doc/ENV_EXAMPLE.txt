@@ -1,0 +1,45 @@
+# ============================================
+# ARCHIVO DE VARIABLES DE ENTORNO
+# ============================================
+# 
+# INSTRUCCIONES:
+# 1. Copiar este archivo y renombrarlo a: .env
+# 2. Ajustar los valores según tu configuración
+# 3. NUNCA commitear el archivo .env a git
+#
+# ============================================
+
+# ============================================
+# CONFIGURACIÓN DEL SERVIDOR
+# ============================================
+PORT=3000
+NODE_ENV=development
+
+# ============================================
+# CONFIGURACIÓN DE MONGODB
+# ============================================
+# Local MongoDB
+MONGODB_URI=mongodb://localhost:27017/usuarios_db
+
+# MongoDB Atlas (ejemplo)
+# MONGODB_URI=mongodb+srv://usuario:password@cluster.mongodb.net/usuarios_db?retryWrites=true&w=majority
+
+# ============================================
+# CONFIGURACIÓN DEL POOL DE CONEXIONES
+# ============================================
+# Mínimo de conexiones mantenidas
+DB_POOL_MIN=10
+
+# Máximo de conexiones simultáneas
+DB_POOL_MAX=100
+
+# ============================================
+# NOTAS:
+# ============================================
+# - DB_POOL_MIN: Número mínimo de conexiones en el pool
+# - DB_POOL_MAX: Número máximo de conexiones en el pool
+# - Ajustar según la carga esperada
+# - Para desarrollo: MIN=10, MAX=100
+# - Para producción: MIN=20, MAX=200+
+
+

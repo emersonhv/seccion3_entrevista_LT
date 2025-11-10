@@ -1,0 +1,203 @@
+###
+# Archivo de pruebas HTTP para REST Client (VS Code Extension)
+# o para usar como referencia con Thunder Client/Postman
+###
+
+@baseUrl = http://localhost:3000
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Información de la API
+GET {{baseUrl}}/
+
+### ==========================================
+### CREAR USUARIOS
+### ==========================================
+
+### Crear Usuario 1
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Ana Martínez",
+  "email": "ana@example.com",
+  "age": 25
+}
+
+### Crear Usuario 2
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Carlos López",
+  "email": "carlos@example.com",
+  "age": 30
+}
+
+### Crear Usuario 3
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "María García",
+  "email": "maria@example.com",
+  "age": 28
+}
+
+### Crear Usuario sin edad (opcional)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Pedro Sánchez",
+  "email": "pedro@example.com"
+}
+
+### ==========================================
+### LISTAR USUARIOS
+### ==========================================
+
+### Listar todos los usuarios
+GET {{baseUrl}}/users
+
+### Listar con paginación
+GET {{baseUrl}}/users?page=1&limit=5
+
+### Listar solo usuarios activos
+GET {{baseUrl}}/users?active=true
+
+### Listar con paginación y filtro
+GET {{baseUrl}}/users?page=1&limit=2&active=true
+
+### ==========================================
+### OBTENER USUARIO POR ID
+### ==========================================
+
+### Obtener usuario por ID (reemplazar con ID real)
+GET {{baseUrl}}/users/507f1f77bcf86cd799439011
+
+### ==========================================
+### ACTUALIZAR USUARIO
+### ==========================================
+
+### Actualizar usuario (reemplazar con ID real)
+PUT {{baseUrl}}/users/507f1f77bcf86cd799439011
+Content-Type: application/json
+
+{
+  "name": "Ana María Martínez",
+  "age": 26
+}
+
+### Actualizar solo el nombre
+PUT {{baseUrl}}/users/507f1f77bcf86cd799439011
+Content-Type: application/json
+
+{
+  "name": "Ana María Martínez González"
+}
+
+### ==========================================
+### DESACTIVAR USUARIO (SOFT DELETE)
+### ==========================================
+
+### Desactivar usuario (reemplazar con ID real)
+PATCH {{baseUrl}}/users/507f1f77bcf86cd799439011/deactivate
+
+### ==========================================
+### ELIMINAR USUARIO
+### ==========================================
+
+### Eliminar usuario (reemplazar con ID real)
+DELETE {{baseUrl}}/users/507f1f77bcf86cd799439011
+
+### ==========================================
+### CASOS DE ERROR - VALIDACIONES
+### ==========================================
+
+### Email duplicado
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "ana@example.com"
+}
+
+### Nombre muy corto (menos de 2 caracteres)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "A",
+  "email": "test1@example.com"
+}
+
+### Email inválido
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "invalid-email"
+}
+
+### Edad negativa
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test2@example.com",
+  "age": -5
+}
+
+### Edad mayor a 150
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test3@example.com",
+  "age": 200
+}
+
+### Nombre faltante
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "email": "test4@example.com"
+}
+
+### Email faltante
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Test User"
+}
+
+### ==========================================
+### CASOS DE ERROR - IDs INVÁLIDOS
+### ==========================================
+
+### ID inválido - formato incorrecto
+GET {{baseUrl}}/users/invalid-id
+
+### ID que no existe
+GET {{baseUrl}}/users/507f1f77bcf86cd799439099
+
+### Actualizar con ID inválido
+PUT {{baseUrl}}/users/invalid-id
+Content-Type: application/json
+
+{
+  "name": "Test"
+}
+
+### Eliminar con ID inválido
+DELETE {{baseUrl}}/users/invalid-id
+
+
